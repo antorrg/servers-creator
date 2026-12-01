@@ -15,9 +15,9 @@ datasource db {
   provider = "postgresql"
 }
 enum Role {
+  OWNER
   ADMIN
   USER
-  MODERATOR
 }
 
 model User { 

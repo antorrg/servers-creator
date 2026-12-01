@@ -8,18 +8,24 @@ let logger: PinoLogger
 
 switch (envConfig.Status) {
 case 'test':
-  // Pretty print en carpeta aparte
+  // Guardar logs de tests en archivos
   logger = pino({
     level: 'info',
-    transport: {
-      target: 'pino-pretty',
-      options: {
-        colorize: true,
-        destination: \`logs/test/\${new Date().toISOString()}.info.log\`,
-        translateTime: 'SYS:standard',
-        ignore: 'pid,hostname',
-        mkdir:true
-      }
+    transport:{
+      targets:[
+        fileTransport({
+          level: 'info',
+          color: false,
+          path: './logs/info/test-info.log'
+        }),
+        fileTransport({
+          level: 'error',
+          color: false,
+          path: './logs/errors/test-error.log'
+        })
+
+      ],
+      dedupe:true
     }
   })
   break
@@ -28,7 +34,22 @@ case 'development': // dev
   // Guardar logs en archivo
   logger = pino({
     level: 'info',
-    transport: fileTransport()
+    transport:{
+      targets:[
+        fileTransport({
+          level: 'info',
+          color: false,
+          path: './logs/info/app-info.log'
+        }),
+        fileTransport({
+          level: 'error',
+          color: false,
+          path: './logs/errors/app-error.log'
+        })
+
+      ],
+      dedupe:true
+    }
   })
   break
 

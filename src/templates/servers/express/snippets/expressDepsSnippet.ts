@@ -1,6 +1,6 @@
 export const expressJsonSnippet = {
   dep: `"express": "^5.2.1",
-    "req-valid-express": "^1.1.2",
+    "req-valid-express": "^1.1.3",
     "cors": "^2.8.6",
      "morgan": "^1.12.0",`,
   devDep: `
