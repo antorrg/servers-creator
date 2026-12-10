@@ -45,7 +45,8 @@ describe('Error Handlers', () => {
       expect(() => eh.throwError('UNKNOWN_ERROR')).toThrow(AppError)
       try {
         eh.throwError('RESOURCE_NOT_FOUND', { contexts: ['Repo'] })
-      } catch (error: any) {
+      } catch (error: unknown) {
+        if (!(error instanceof AppError)) throw error
         expect(error.code).toBe('RESOURCE_NOT_FOUND')
         expect(error.contexts).toEqual(['Repo'])
       }
@@ -54,7 +55,8 @@ describe('Error Handlers', () => {
     it('supports passing message directly as second argument', () => {
       try {
         eh.throwError('INVALID_INPUT', 'Field email is invalid')
-      } catch (error: any) {
+      } catch (error: unknown) {
+        if (!(error instanceof AppError)) throw error
         expect(error.code).toBe('INVALID_INPUT')
         expect(error.message).toBe('Field email is invalid')
       }
@@ -66,7 +68,8 @@ describe('Error Handlers', () => {
       const existingError = new AppError('RESOURCE_NOT_FOUND')
       try {
         eh.processError(existingError, 'UserService')
-      } catch (err: any) {
+      } catch (err: unknown) {
+        if (!(err instanceof AppError)) throw err
         expect(err.contexts).toEqual(['UserService'])
       }
     })
@@ -75,7 +78,8 @@ describe('Error Handlers', () => {
       const existingError = new AppError('RESOURCE_NOT_FOUND', { contexts: ['UserService'] })
       try {
         eh.processError(existingError, 'UserService')
-      } catch (err: any) {
+      } catch (err: unknown) {
+        if (!(err instanceof AppError)) throw err
         expect(err.contexts).toEqual(['UserService'])
       }
     })
@@ -84,7 +88,8 @@ describe('Error Handlers', () => {
       const stdError = new Error('Database down')
       try {
         eh.processError(stdError, 'DatabaseLayer')
-      } catch (err: any) {
+      } catch (err: unknown) {
+        if (!(err instanceof AppError)) throw err
         expect(err).toBeInstanceOf(AppError)
         expect(err.code).toBe('UNEXPECTED_ERROR')
         expect(err.contexts).toEqual(['DatabaseLayer'])
@@ -95,7 +100,8 @@ describe('Error Handlers', () => {
     it('should convert an unknown literal to AppError with UNKNOWN_THROWN_VALUE', () => {
       try {
         eh.processError('some weird string error', 'UnknownLayer')
-      } catch (err: any) {
+      } catch (err: unknown) {
+        if (!(err instanceof AppError)) throw err
         expect(err).toBeInstanceOf(AppError)
         expect(err.code).toBe('UNKNOWN_THROWN_VALUE')
         expect(err.contexts).toEqual(['UnknownLayer'])

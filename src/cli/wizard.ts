@@ -23,12 +23,13 @@ export async function runCli(): Promise<void> {
     "What would you like to create?",
     [
       { name: "1) Web server", value: "webServer" },
-      // { name: "2) Next.js server", value: "nextServer" },
+      { name: "2) Next.js server", value: "nextServer" },
       // { name: "3) Node backend (Electron)", value: "electronNode" },
     ]
   );
+  const project_name = projectType === 'webServer'?
   // 1. Ask for the project name
-  const project_name = await promptInput("Project name?", {
+    await promptInput("Project name?", {
     default: "my-server",
     validate: (input) => {
       if (!input.trim()) return "Name cannot be empty";
@@ -37,7 +38,11 @@ export async function runCli(): Promise<void> {
       }
       return true;
     },
-  });
+  })
+    :
+    projectType === 'nextServer'? 'nextServer': 'electronServer'
+  
+
   const sourceFolderName = await promptInput("Source directory?", {
     default: (projectType === 'nextServer')? "api" : "src",
     validate: (input) => {

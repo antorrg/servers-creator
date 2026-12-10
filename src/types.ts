@@ -15,8 +15,12 @@ export type ProjectConfig = CreatorOptions & {
   selectedAuth: SelectedAuth,
   swaggerOption: boolean
 }
+export type NodeProjectConfig = CreatorOptions & {
+  selectedOrm: AppOrm,
+  selectedAuth: SelectedAuth,
+}
 export type ProjectType =  "webServer" | "nextServer" | "electronNode"
-export type ServerFramework = 'express' | 'fastify'
+export type ServerFramework = 'express' | 'fastify' | 'nextjs' | 'electron'
 export type AppOrm = 'none'|'sequelize'| 'prisma'| 'drizzle'
 export type SelectedAuth = 'auth-null'| 'auth-session'
 export type FileConstructor = {

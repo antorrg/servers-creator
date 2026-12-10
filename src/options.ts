@@ -18,3 +18,9 @@ export const optionServer:OptionServer[] = [
       { name: "None", value: "auth-null" },
       { name: "Session-based authentication", value: "auth-session" },
     ]
+    export const optionNextServer:OptionServer[] = [
+      //{ name: "Server without db (standalone)", value:{framework:"nextjs", persistence: "none"} },
+      { name: "Server with sequelize (postgres)", value: {framework:"nextjs", persistence:"sequelize"}},
+      { name: "Server with prisma (postgres)", value: {framework:"nextjs", persistence: "prisma" }},
+      { name: "Server with drizzle (postgres)", value: {framework:"nextjs", persistence: "drizzle"}}
+    ]

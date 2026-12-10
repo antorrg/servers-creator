@@ -38,12 +38,16 @@ ${dep.loggerInterface}
                 {
                 path: `/${options.sourceFolderName}/configs/logger/transports/dbTransport.ts`,
                 file: dep.dbTransport
-                },
-                                        {
+                }
+                                        
+]
+const controller = {
                 path:`/${options.sourceFolderName}/configs/logger/${controllerLog.subPath}`,
                 file: `${controllerLog.file}`
                         }
-]
+if(options.selectedServer === 'express' || options.selectedServer === 'fastify'){
+        results.push(controller)
+}
 if(options.selectedOrm !== 'none'){
    dbDependencies.map(dep => results.push(dep))
 }

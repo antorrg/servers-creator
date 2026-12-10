@@ -8,7 +8,11 @@ export const controllerInjectorSnippets = (options: ProjectConfig) => {
         return expressLoggerController
       case 'fastify':
         return fastifyLoggerController
+      case 'nextjs':
+        return nextLoggerControllers
       default:
             throw new Error(`Framework "${options.selectedServer}" not implemented yet`)
     }
   }
+  const nextLoggerControllers = {subPath:'logger.ts',
+file: 'export {}'}

@@ -24,7 +24,7 @@ InferCreationAttributes<User>
   declare enabled: CreationOptional<boolean>
 }
 
-export default (sequelize: Sequelize) => {
+const initUserModel = (sequelize: Sequelize) => {
   User.init(
     {
       id: {
@@ -72,7 +72,9 @@ export default (sequelize: Sequelize) => {
     }
   )
   return User
-}`
+}
+
+export default initUserModel`
     }
 export const logModel = {
         subPath:`log.model.ts`,
@@ -112,7 +114,7 @@ export class Log extends Model<
   declare updatedAt: CreationOptional<Date>
 }
 
-export default (sequelize: Sequelize) => {
+const initLogModel = (sequelize: Sequelize) => {
   Log.init(
     {
       id: {
@@ -188,7 +190,9 @@ export default (sequelize: Sequelize) => {
   )
 
   return Log
-}`
+}
+
+export default initLogModel`
     }
  //* Optional models:
 export const sessionModel = {
@@ -273,7 +277,7 @@ export class RefreshToken extends Model<
   declare updatedAt: Date
 }
 
-export default (sequelize: Sequelize) => {
+const initRefreshTokenModel = (sequelize: Sequelize) => {
   RefreshToken.init(
     {
       jti: {
@@ -342,5 +346,7 @@ export default (sequelize: Sequelize) => {
 
   return RefreshToken
 }
+
+export default initRefreshTokenModel
 `
 }

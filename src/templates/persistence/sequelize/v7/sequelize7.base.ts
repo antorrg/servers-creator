@@ -14,10 +14,12 @@ export const sequelizeBase = (options:ProjectConfig)=>{
 import Log from './log.model.js'
 ${authIndex.import}
 
-export default {
-    User,
-    Log,${authIndex.line}
-}`
+const models = {
+  User,
+  Log,${authIndex.line}
+}
+
+export default models`
     },
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //************** Commons files **************//

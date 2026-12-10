@@ -36,7 +36,6 @@ ${errorHandler.handler}
 ${errorHandlerTest.imports}
 ${dep.errorTest}
 ${errorHandlerTest.handler}
-})
   `
 },
 
