@@ -40,7 +40,7 @@ export async function runCli(): Promise<void> {
     },
   })
     :
-    projectType === 'nextServer'? 'nextServer': 'electronServer'
+    projectType === 'nextServer'? 'next-backend-sandbox': 'electron-backend-sandbox'
   
 
   const sourceFolderName = await promptInput("Source directory?", {

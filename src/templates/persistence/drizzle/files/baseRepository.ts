@@ -190,10 +190,10 @@ export class BaseRepository<
   }
 }`
 export const baseRepositoryTest = `import { beforeAll, afterAll, describe, it, expect } from 'vitest'
-import { startUp, closeDatabase, db } from '../../configs/database.ts'
-import { user } from '../../schemas/user.schema.ts'
-import { BaseRepository } from './BaseRepository.ts'
-import * as help from './testHelpers/testHelp.help.ts'
+import { startUp, closeDatabase, db } from '../../configs/database.js'
+import { user } from '../../schemas/user.schema.js'
+import { BaseRepository } from './BaseRepository.js'
+import * as help from './testHelpers/testHelp.help.js'
 
 describe('BaseRepository unit test', () => {
   beforeAll(async() => {

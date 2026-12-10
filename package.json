@@ -28,8 +28,10 @@
     "servers-creator",
     "express",
     "fastify",
+    "nextjs",
     "prisma",
     "sequelize",
+    "drizzle",
     "typescript",
     "backend-generator"
   ],

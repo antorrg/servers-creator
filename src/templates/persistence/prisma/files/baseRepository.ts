@@ -142,9 +142,9 @@ export class BaseRepository<
   }
 }`
 export const baseRepositoryTest = `import { beforeAll, afterAll, describe, it, expect } from 'vitest'
-import { startUp, closeDatabase, prisma } from '../../configs/database.ts'
-import { BaseRepository } from './BaseRepository.ts'
-import * as help from './testHelpers/testHelp.help.ts'
+import { startUp, closeDatabase, prisma } from '../../configs/database.js'
+import { BaseRepository } from './BaseRepository.js'
+import * as help from './testHelpers/testHelp.help.js'
 
 
 describe('BaseRepository unit test', () => {

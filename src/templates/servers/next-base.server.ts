@@ -24,6 +24,7 @@ export const nextBaseServer = (options:ProjectConfig)=>{
 },
 "dependencies": {
 ${deps.deps}
+  "bcrypt": "^6.0.0",
   "cross-env": "^10.1.0",
   "next": "16.5.1",
   "pino": "^10.4.0",
@@ -32,9 +33,10 @@ ${deps.deps}
   "zod": "^4.6.7"
 },
 "devDependencies": {
+  "@types/bcrypt": "^6.0.0",
   "@types/node": "^20",
   "@types/react": "^19",
-  "@types/react-dom": "^19",
+  "@types/react-dom": "^19",${(options.selectedOrm === 'prisma' || options.selectedOrm === 'drizzle') ? '\n  "dotenv": "^17.4.2",' : ''}
   "eslint": "^10",
 ${deps.devDeps}
   "eslint-config-next": "16.5.1",
@@ -104,6 +106,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "**/generated/**",
+    "drizzle/**",
   ]),
 ]);
 
