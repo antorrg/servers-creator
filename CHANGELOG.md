@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.6] - 2026-12-10
+
+### Added
+
+- **Next.js Server Module Scaffolding (`next-backend-sandbox`)**:
+  - Enabled the `2) Next.js server` option in the interactive CLI wizard with PostgreSQL support for **Sequelize v6**, **Prisma v7**, and **Drizzle ORM**.
+  - Added Next.js Server Actions (`user.actions.ts`, `log.actions.ts`), Zod validation utilities (`zodValidator`, `uuidSchema`), structured `responder` helper, `withErrorHandler` Server Action error adapter (re-throwing Next.js internal `NEXT_REDIRECT` / `NEXT_NOT_FOUND` errors), and full Vitest unit test suites.
+  - Added a dedicated integration `README.md` generator for Next.js modules detailing sandbox-only files vs. movable files, required runtime/dev dependencies, `serverExternalPackages` hints, `dbGuard`, and ORM setup.
+  - Added automatic `.env.test` loading via native `node:process` (`loadEnvFile`) in the Next.js `vitest.config.ts` template.
+- **Authentication & CSRF Testing Guide**:
+  - Added a step-by-step `auth-guide.md` document for session-enabled Express and Fastify projects explaining cookie/session flow, CSRF headers (`XSRF-TOKEN` / `x-csrf-token`), and testing with Postman, Insomnia, or Thunder Client.
+- **ESLint Exception Documentation**:
+  - Documented Exception `002 — Unused _imageInfo Parameter in mockImageDeleteService` in `docs/explanation/typescript-eslint-exceptions.md` and linked it in `shared/dependencies.ts`.
+
+### Changed
+
+- Updated root `README.md` with the Next.js Server Module stack matrix, updated wizard flow, collapsible `<details>` directory structures, and `dbGuard` / automatic session invalidation documentation.
+- Added `nextjs` and `drizzle` keywords to `package.json`.
+- Replaced anonymous default exports in Sequelize model templates (`user.model.ts`, `log.model.ts`, `refreshToken.model.ts`, `index.model.ts`) and `drizzle.config.ts` with named exports for Next.js ESLint compatibility (`import/no-anonymous-default-export`).
+- Updated `drizzle.config.ts` to use `import 'dotenv/config'` and dynamic `${sourceFolderName}` schema paths instead of a hardcoded `./src` path.
+- Added `**/generated/**` and `drizzle/**` to `globalIgnores` in the generated Next.js `eslint.config.mjs`.
+
+### Fixed
+
+- Fixed `.ts` local import extensions to `.js` in Prisma and Drizzle `BaseRepository.test.ts` templates.
+- Fixed `processError` catch-block variable mismatch (`error` vs `err`) in `errorHandlers.test.ts` template (`errorTest.ts`).
+- Fixed Next.js error exports (`AppError` re-export in `configs/errors.ts`), `dbGuard(getRequiredEnv('DATABASE_URL'))` call order in Next.js `envConfig.ts`, and missing `bcrypt` / `@types/bcrypt` and conditional `dotenv` dependencies in the Next.js sandbox `package.json`.
+
 ## [0.0.5] 2026-11-22
 
 ### Added

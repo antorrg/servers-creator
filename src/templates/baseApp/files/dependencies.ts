@@ -4,7 +4,7 @@ import { UserService } from '../features/user/UserService.js'
 
 
 export const mockImageDeleteService: IExternalImageDeleteService<string> = {
-  deleteImage: async(_imageInfo: string) => await Promise.resolve('true')
+  deleteImage: async(_imageInfo: string) => await Promise.resolve('true')// eslint-disable-line @typescript-eslint/no-unused-vars -- Exception 002: see docs/explanation/typescript-eslint-exceptions.md
 }
 
 export const userRepository = new UserRepository()
