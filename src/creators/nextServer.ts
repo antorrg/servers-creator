@@ -1,5 +1,6 @@
 import {type  FileConstructor, type ProjectConfig,  type CreatorOptions, type SuccessStep } from "../types.js";
 import { prepareProjectDirectory, logSuccessMessage, createProjectFile } from "./common.js";
+import { normalizeNextFile } from "./normalizeBundlerImports.js";
 import { Colors, promptListObject } from "../cli/cliNative.js";
 import { optionNextServer, type Value } from "../options.js";
 import * as temp from '../templates/index.templates.js'
@@ -58,10 +59,14 @@ export async function createNextServer(options: CreatorOptions): Promise<void> {
     ...serverFilesApp,
   ].flat(1)
   
-  // Parallelize file creation
+  // Parallelize file creation (normalize relative .js imports for Next.js bundler/Turbopack)
   await Promise.all(
     bases.map(server => 
-      createProjectFile(projectPath, server.path, server.file)
+      createProjectFile(
+        projectPath,
+        server.path,
+        normalizeNextFile(server.path, server.file)
+      )
     )
   )
   
