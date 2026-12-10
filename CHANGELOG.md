@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.7] - 2026-12-10
+
+### Fixed
+
+- Fixed relative `.js` module import resolution in generated Next.js server modules (`createNextServer`) for full compatibility with Next.js 16 Turbopack and `moduleResolution: "bundler"`.
+- Added `src/creators/normalizeBundlerImports.ts` (`stripRelativeJsExtensions` / `normalizeNextFile`) to strip trailing `.js` extensions from relative imports, re-exports, dynamic `import()`, and Vitest `vi.mock()` calls exclusively during Next.js generation without affecting Express or Fastify templates.
+- Added unit tests for `normalizeBundlerImports` in `tests/normalizeBundlerImports.test.ts`.
+
 ## [0.0.6] - 2026-12-10
 
 ### Added
