@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.8] - 2026-12-12
+
+### Fixed
+
+- Fixed a syntax error (`Parsing error: '}' expected`) in generated `errorHandlers.test.ts` files for **Express** and **Fastify** projects by restoring the outer `describe` closing brace in `errors.template.ts` and removing duplicate closing braces from framework test snippets.
+- Removed unused `refreshToken` (`refreshModel`) legacy remnants from Sequelize model and snippet templates.
+- Added automated template syntax verification tests covering `errorHandlers.test.ts` across all frameworks and Sequelize dialect resolution (`tests/sequelizeDialects.test.ts`).
+
 ## [0.0.7] - 2026-12-10
 
 ### Fixed

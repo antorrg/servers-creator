@@ -2,13 +2,13 @@ import type { ProjectConfig } from "../../../types.js"
 import { seqAuthIndex } from "./sequelize.auth.index.js"
 import { sequelizeBaseModels } from './sequelizeModels/sequelize.base.models.js'
 import * as dep from './files/index.js'
-import { dbSelector } from "./dbSelector.js"
+import { getSequelizeDialect } from "./dbSelector.js"
 
 
 export const sequelizeBase = (options:ProjectConfig)=>{
   const authIndex = seqAuthIndex(options)
   const models = sequelizeBaseModels(options)
-  const database = dbSelector(options)
+  const { database } = getSequelizeDialect(options)
   return[
     {
         path: `/${options.sourceFolderName}/models/index.model.ts`,

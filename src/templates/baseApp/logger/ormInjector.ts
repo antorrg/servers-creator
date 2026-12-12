@@ -1,5 +1,5 @@
 import { loggerServiceDbPrisma } from '../../persistence/prisma/snippets/logger.prismaSnippet.js'
-import { loggerServiceDbSequelize } from '../../persistence/sequelize/snippets/seqLoggerSnippet.js'
+import { getSequelizeDialect } from '../../persistence/sequelize/dbSelector.js'
 import { loggerServiceDbDrizzle } from '../../persistence/drizzle/snippets/drizzleLoggerSnippet.js'
 import type { ProjectConfig } from "../../../types.js"
 
@@ -9,7 +9,7 @@ export const ormInjectorLog = (options: ProjectConfig) => {
     case 'none':
       return loggerStandAlone
     case 'sequelize': 
-     return loggerServiceDbSequelize
+     return getSequelizeDialect(options).loggerServiceDb
     case 'prisma':
       return loggerServiceDbPrisma
     case 'drizzle':

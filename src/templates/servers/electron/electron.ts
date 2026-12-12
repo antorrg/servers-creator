@@ -117,8 +117,24 @@ export function responder<T>(
   file: dep.channels
 },
 {
-  path:`/${options.sourceFolderName}/ipc/testHelpers/mockIpcMainHelp.help.ts`,
+  path:`/${options.sourceFolderName}/ipc/ipc.types.ts`,
+  file: dep.ipcTypes
+},
+{
+  path:`/${options.sourceFolderName}/ipc/testHelpers/mockIpcMain.help.ts`,
   file: dep.mockIpcMainHelp
+},
+{
+  path:`/${options.sourceFolderName}/index.server.ts`,
+  file: dep.indexServer
+},
+{
+  path:`/${options.sourceFolderName}/index.server.test.ts`,
+  file: dep.indexServerTest
+},
+{
+  path:`/public/images/default-user.svg`,
+  file: dep.defaultUserSvg
 },
 {
   path:`/README.md`,

@@ -10,9 +10,6 @@ export const drizzleDepSnippet = {
 export const drizzleTestFnSnippet = {
   arr: `db.Log,
         db.User,`,
-  arrAuth:`db.Log,
-        db.User,
-        db.RefreshToken`,
   arrSession: `db.Log,
         db.User,
         db.Session`,

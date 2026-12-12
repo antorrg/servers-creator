@@ -4,8 +4,10 @@ import { frameworkInjector } from "./frameworkInjector.js"
 import * as dep from './baseServerFiles/index.js'
 
 export const electronBaseServer = (options:ProjectConfig)=>{
-      const { deps, databases } = ormDependencies(options)
+      const { deps } = ormDependencies(options)
       const server = frameworkInjector(options)
+      const ormLabel = options.selectedOrm
+      const dbLabel = options.selectedDb
         const serverFiles = [
             {
     //package.json
@@ -15,7 +17,7 @@ export const electronBaseServer = (options:ProjectConfig)=>{
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Standalone Electron backend sandbox (SQLite + Sequelize + IPC + Zod) for local testing and linting before integrating into an Electron main process",
+  "description": "Standalone Electron backend sandbox (${dbLabel} + ${ormLabel} + IPC + Zod) for local testing and linting before integrating into an Electron main process",
   "scripts": {
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -68,7 +70,7 @@ export const electronBaseServer = (options:ProjectConfig)=>{
     "strictPropertyInitialization": true
   },
   "include": [
-    "api/**/*.ts",
+    "${options.sourceFolderName}/**/*.ts",
     "vitest.config.ts"
   ],
   "exclude": [
@@ -88,10 +90,10 @@ import tseslint from 'typescript-eslint'
 import globals from 'globals'
 
 export default defineConfig([
-  globalIgnores(['dist', 'build', 'coverage', 'node_modules', 'data', 'logs']),
+  globalIgnores(['dist', 'build', 'coverage', 'node_modules', 'data', 'logs', '**/generated/**']),
   {
     name: 'electron-backend:src',
-    files: ['api/**/*.ts'],
+    files: ['${options.sourceFolderName}/**/*.ts'],
     ignores: ['**/*.test.ts', '**/*.help.ts'],
     languageOptions: {
       ecmaVersion: 'latest',

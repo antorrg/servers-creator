@@ -548,3 +548,71 @@ export function createMockIpcMain(): MockIpcMain {
   }
 }
 `
+
+export const ipcTypes = `import type { IpcInvokeEvent } from '../configs/errors.js'
+import type {
+  CreateUserInput,
+  UpdateProfileInput,
+  ChangePasswordInput,
+  UpgradeUserInput
+} from '../features/user/userSchema.js'
+import type { LogQueryInput, UpdateLogInput } from '../features/system-logs/logSchema.js'
+
+/**
+ * Minimal contract compatible with \`Electron.IpcMain\` (\`ipcMain\` from \`'electron'\`)
+ * and \`createMockIpcMain()\` for unit/E2E tests without requiring the Electron binary.
+ */
+export interface IpcMainAdapter {
+  handle(
+    channel: string,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Compatible with Electron.IpcMain.handle signature
+    listener: (event: IpcInvokeEvent, ...args: any[]) => Promise<unknown> | unknown
+  ): void
+  removeHandler?(channel: string): void
+}
+
+// ==========================================
+// USER IPC PAYLOAD TYPES (single payload object)
+// ==========================================
+
+export interface GetUserByIdPayload {
+  userId: string
+}
+
+export type CreateUserPayload = CreateUserInput
+
+export interface UpdateUserProfilePayload {
+  userId: string
+  data: UpdateProfileInput
+}
+
+export type ChangePasswordPayload = ChangePasswordInput
+
+export interface UpgradeUserPayload {
+  userId: string
+  data: UpgradeUserInput
+}
+
+export interface DeleteUserPayload {
+  userId: string
+}
+
+// ==========================================
+// LOG IPC PAYLOAD TYPES (single payload object)
+// ==========================================
+
+export type GetAllLogsPayload = LogQueryInput | undefined
+
+export interface GetLogByIdPayload {
+  id: string
+}
+
+export interface UpdateLogPayload {
+  id: string
+  data: UpdateLogInput
+}
+
+export interface DeleteLogPayload {
+  id: string
+}
+`

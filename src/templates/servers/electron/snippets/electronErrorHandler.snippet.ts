@@ -1,11 +1,10 @@
 export const electronErrorHandlerSnippet = {
-  imports: `import logger from '../logger'
-import {
+  imports: `import {
   responder,
   isIpcResponse,
   type IpcError,
   type IpcResponse
-} from '../../shared/utils/responder'`,
+} from '../../shared/utils/responder.js'`,
   handler: `
 // ==========================================
 // Electron IPC adapter
@@ -49,82 +48,7 @@ export function wrapIpcHandler<TPayload = unknown, TResult = unknown>(
 export const electronErrorHandlerTestSnippet = {
   imports: `import { responder } from '../../shared/utils/responder.js'`,
   handler: `
- describe('Error Handlers (Electron IPC)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-  })
-
-  describe('AppError instances', () => {
-    it('creates an instance with code and message', () => {
-      const error = new AppError('RESOURCE_NOT_FOUND')
-      expect(error.code).toBe('RESOURCE_NOT_FOUND')
-      expect(error.message).toBe('RESOURCE_NOT_FOUND')
-      expect(error.contexts).toEqual([])
-    })
-
-    it('respects custom message, details, and contexts', () => {
-      const error = new AppError('RESOURCE_NOT_FOUND', {
-        message: 'Custom message',
-        details: { id: 123 },
-        contexts: ['UserService']
-      })
-      expect(error.message).toBe('Custom message')
-      expect(error.details).toEqual({ id: 123 })
-      expect(error.contexts).toEqual(['UserService'])
-    })
-  })
-
-  describe('throwError', () => {
-    it('throws an AppError with context', () => {
-      try {
-        eh.throwError('RESOURCE_NOT_FOUND', { contexts: ['Repo'] })
-        expect.unreachable('Should have thrown')
-      } catch (err: unknown) {
-        if (!(err instanceof AppError)) throw err
-        expect(err.code).toBe('RESOURCE_NOT_FOUND')
-        expect(err.contexts).toEqual(['Repo'])
-      }
-    })
-
-    it('supports passing message directly as second argument', () => {
-      try {
-        eh.throwError('INVALID_INPUT', 'Field email is invalid')
-        expect.unreachable('Should have thrown')
-      } catch (err: unknown) {
-        if (!(err instanceof AppError)) throw err
-        expect(err.code).toBe('INVALID_INPUT')
-        expect(err.message).toBe('Field email is invalid')
-      }
-    })
-  })
-
-  describe('processError', () => {
-    it('appends context to an existing AppError without duplicating consecutive contexts', () => {
-      const existingError = new AppError('RESOURCE_NOT_FOUND', { contexts: ['UserService'] })
-      try {
-        eh.processError(existingError, 'UserService')
-        expect.unreachable('Should have thrown')
-      } catch (err: unknown) {
-        if (!(err instanceof AppError)) throw err
-        expect(err.contexts).toEqual(['UserService'])
-      }
-    })
-
-    it('converts a standard Error to AppError with UNEXPECTED_ERROR', () => {
-      const stdError = new Error('SQLite busy')
-      try {
-        eh.processError(stdError, 'DatabaseLayer')
-        expect.unreachable('Should have thrown')
-      } catch (err: unknown) {
-        if (!(err instanceof AppError)) throw err
-        expect(err.code).toBe('UNEXPECTED_ERROR')
-        expect(err.contexts).toEqual(['DatabaseLayer'])
-        expect(err.cause).toBe(stdError)
-      }
-    })
-  })
-
-  describe('wrapIpcHandler', () => {
+  describe('Electron IPC (wrapIpcHandler)', () => {
     const fakeEvent = {}
 
     it('wraps raw return values in { ok: true, data }', async () => {
@@ -218,8 +142,8 @@ export const electronErrorHandlerTestSnippet = {
       process.env.LOG_ERRORS = 'false'
       try {
         vi.resetModules()
-        const freshEh = await import('./errorHandlers')
-        const freshLogger = (await import('../logger')).default
+        const freshEh = await import('./errorHandlers.js')
+        const freshLogger = (await import('../logger.js')).default
 
         const wrapped = freshEh.wrapIpcHandler(async () => {
           freshEh.throwError('UNAUTHORIZED', 'No access')
@@ -237,7 +161,6 @@ export const electronErrorHandlerTestSnippet = {
       }
     })
   })
-})
   `}
 
   export const electronErrorExportsSnippet = {

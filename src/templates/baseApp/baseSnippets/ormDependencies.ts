@@ -1,6 +1,6 @@
 import { ProjectConfig } from "../../../types.js"
 import { pkgJsonSnippet } from "../../persistence/prisma/snippets/prisDepsSnippet.js"
-import { seqDepSnippet } from '../../persistence/sequelize/snippets/seqDepsSnippet.js'
+import { getSequelizeDialect } from '../../persistence/sequelize/dbSelector.js'
 import { drizzleDepSnippet } from "../../persistence/drizzle/snippets/drizzleDepsSnippet.js"
 import { testOrms } from './selectOrmForInitDb.js'
 
@@ -18,7 +18,7 @@ export function ormDependencies(options: ProjectConfig){
       }
     case 'sequelize': {
       return {
-        deps: seqDepSnippet,
+        deps: getSequelizeDialect(options).deps,
         databases: postgresLines,
         importTest,
         initDb:startUp,

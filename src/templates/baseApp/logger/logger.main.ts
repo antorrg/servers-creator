@@ -14,7 +14,9 @@ export const loggerTs = (options:ProjectConfig)=>{
                 path: `/${options.sourceFolderName}/configs/logger.ts`,
                 file: options.selectedOrm === 'none'
                         ? dep.loggerStandAlone
-                        : dep.logger
+                        : options.selectedServer === 'electron'
+                          ? dep.loggerElectron
+                          : dep.logger
                 },
                 {
 

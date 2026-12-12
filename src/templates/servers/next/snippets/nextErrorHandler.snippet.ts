@@ -231,8 +231,6 @@ export const nextErrorHandlerTestSnippet = {
       })
     })
   })
-
-})
   `}
 
   export const nextErrorExportsSnippet = {

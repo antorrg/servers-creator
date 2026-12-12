@@ -12,6 +12,7 @@ describe("README Template Generators", () => {
     targetDir: "/tmp",
     selectedServer: "express",
     selectedOrm: "prisma",
+    selectedDb: "postgresql",
     selectedAuth: "auth-session",
     swaggerOption: false,
   };

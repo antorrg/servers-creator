@@ -21,9 +21,9 @@ const Log = modelsDefinition.Log(sequelize)`
 export const database1Sqlite = `import fs from 'node:fs'
 import path from 'node:path'
 import { Sequelize } from 'sequelize'
-import envConfig from './envConfig'
-import logger from './logger'
-import modelsDefinition from '../models/index.model'
+import envConfig from './envConfig.js'
+import logger from './logger.js'
+import modelsDefinition from '../models/index.model.js'
 
 const storage = envConfig.DatabasePath
 

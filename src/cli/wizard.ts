@@ -24,7 +24,7 @@ export async function runCli(): Promise<void> {
     [
       { name: "1) Web server", value: "webServer" },
       { name: "2) Next.js server", value: "nextServer" },
-      { name: "3) Node backend (Electron)", value: "electronNode" },
+      //{ name: "3) Node backend (Electron)", value: "electronNode" },
     ]
   );
   const project_name = projectType === 'webServer'?

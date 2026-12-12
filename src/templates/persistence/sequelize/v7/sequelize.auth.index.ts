@@ -5,11 +5,6 @@ const fileSession = {
   line: `
   Session,`
 }
-const fileRefresh = {
-    import: `import RefreshToken from './refreshToken.model.js'`,
-    line: `
-    RefreshToken,`
-}
 const emptyFile = {
   
     import: '',
@@ -18,7 +13,6 @@ const emptyFile = {
 
   export const seqAuthIndex = (options: ProjectConfig)=>{
   if(options.selectedAuth.endsWith('-session')){return fileSession}
-  if(options.selectedAuth.endsWith('-jwt-db')){return fileRefresh}
   return emptyFile
 
 }

@@ -11,9 +11,6 @@ export const seqDepSnippet = {
 export const sequelizeTestFnSnippet = {
   arr: `db.Log,
         db.User,`,
-  arrAuth:`db.Log,
-        db.User,
-        db.RefreshToken`,
   arrSession: `db.Log,
         db.User,
         db.Session`,
