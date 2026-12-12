@@ -27,6 +27,7 @@ export async function createWebServer(options: CreatorOptions): Promise<void> {
     ...options,
     selectedServer: serverConfig.framework,
     selectedOrm: serverConfig.persistence,
+    selectedDb: serverConfig.typeDb,
     selectedAuth: selected,
     swaggerOption: false
   } satisfies ProjectConfig

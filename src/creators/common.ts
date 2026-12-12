@@ -10,16 +10,7 @@ import type { CreatorOptions, SuccessStep, NameProject } from "../types.js";
 export async function prepareProjectDirectory(options: CreatorOptions): Promise<string> {
   const projectPath = path.resolve(options.targetDir, options.projectName);
   await fs.mkdir(projectPath, { recursive: true });
-  // const directories = [
-  // 'tests/unit',
-  // 'tests/integration'
-  //  ];
-  // // Parallelize directory creation
-  // await Promise.all(
-  //   directories.map(dir =>
-  //     fs.mkdir(path.join(projectPath, dir), { recursive: true })
-  //   )
-  // );
+
   console.log(`${Colors.dim}Target directory:${Colors.reset} ${projectPath}`);
   return projectPath;
 }

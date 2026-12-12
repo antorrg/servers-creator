@@ -2,11 +2,13 @@ import type { ProjectConfig } from "../../../types.js"
 import { seqAuthIndex } from "./sequelize.auth.index.js"
 import { sequelizeBaseModels } from './sequelizeModels/sequelize.base.models.js'
 import * as dep from './files/index.js'
+import { dbSelector } from "./dbSelector.js"
 
 
 export const sequelizeBase = (options:ProjectConfig)=>{
   const authIndex = seqAuthIndex(options)
   const models = sequelizeBaseModels(options)
+  const database = dbSelector(options)
   return[
     {
         path: `/${options.sourceFolderName}/models/index.model.ts`,
@@ -26,9 +28,9 @@ export default models`
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      {
         path:`/${options.sourceFolderName}/configs/database.ts`,
-        file: `${dep.database1}
+        file: `${database?.db1}
 ${authIndex.function}
-${dep.database2}
+${database?.db2}
   Log${authIndex.line},
   sequelize,
   startUp,

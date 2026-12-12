@@ -24,7 +24,7 @@ export async function runCli(): Promise<void> {
     [
       { name: "1) Web server", value: "webServer" },
       { name: "2) Next.js server", value: "nextServer" },
-      // { name: "3) Node backend (Electron)", value: "electronNode" },
+      { name: "3) Node backend (Electron)", value: "electronNode" },
     ]
   );
   const project_name = projectType === 'webServer'?
@@ -44,7 +44,7 @@ export async function runCli(): Promise<void> {
   
 
   const sourceFolderName = await promptInput("Source directory?", {
-    default: (projectType === 'nextServer')? "api" : "src",
+    default: (projectType === 'webServer')? "src" : "api",
     validate: (input) => {
       if (!input.trim()) return "Name cannot be empty";
       if (!/^[a-zA-Z0-9_.-]+$/.test(input.trim())) {

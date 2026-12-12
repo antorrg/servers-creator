@@ -1,10 +1,12 @@
 import type { ProjectConfig } from "../../../types.js"
 import { authPrismaSnippet } from './snippets/auth.prisma.Snippet.js'
 import * as dep from './files/index.js'
+import { dbSelector } from "./dbSelector.js"
 
 
 
 export const prismaBase = (options:ProjectConfig)=>{
+  const db = dbSelector(options)
     return[
 {
 path: `/prisma/schema.prisma`,
@@ -19,7 +21,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "${db.dbName}"
 }
 enum Role {
   OWNER
@@ -104,7 +106,7 @@ DATABASE_URL="postgres://postgres:password@localhost:5432/dbName"`
 //************** Commons files **************//
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 path:`/${options.sourceFolderName}/configs/database.ts`,
-file: dep.database
+file: db?.db
 },
 {
   path:`/${options.sourceFolderName}/shared/repositories/BaseRepository.ts`,

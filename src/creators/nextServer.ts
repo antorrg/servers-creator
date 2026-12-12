@@ -18,6 +18,7 @@ export async function createNextServer(options: CreatorOptions): Promise<void> {
   ...options,
   selectedServer: dbConfig.framework,
   selectedOrm: dbConfig.persistence,
+  selectedDb: dbConfig.typeDb,
   selectedAuth: 'auth-null',
   swaggerOption: false
  } satisfies ProjectConfig
