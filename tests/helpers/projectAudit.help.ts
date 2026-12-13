@@ -2,31 +2,26 @@ import path from "node:path";
 import { stripTypeScriptTypes } from "node:module";
 import { expect } from "vitest";
 import * as temp from "../../src/templates/index.templates.js";
+import { serverByOrmSelector } from "../../src/creators/common.js";
 import { normalizeNextFile } from "../../src/creators/normalizeBundlerImports.js";
 import type { FileConstructor, ProjectConfig } from "../../src/types.js";
+
+// `@types/node` v26 narrows `mode` to `"strip"`, while Node 24 still supports `"transform"` (needed for TS `enum`).
+const stripTs = stripTypeScriptTypes as (
+  code: string,
+  options?: { mode?: "strip" | "transform"; sourceUrl?: string }
+) => string;
+
+export function assertValidTypeScriptSyntax(code: string, message: string): void {
+  expect(() => stripTs(code, { mode: "transform" }), message).not.toThrow();
+}
 
 /**
  * Generates the exact in-memory file set that the CLI creators produce
  * for a given ProjectConfig, without touching the filesystem.
  */
 export function generateProjectFiles(config: ProjectConfig): FileConstructor[] {
-  let ormFiles: FileConstructor[] = [];
-  switch (config.selectedOrm) {
-    case "none":
-      ormFiles = [];
-      break;
-    case "prisma":
-      ormFiles = temp.prismaBase(config);
-      break;
-    case "sequelize":
-      ormFiles = temp.sequelizeBase(config);
-      break;
-    case "drizzle":
-      ormFiles = temp.drizzleBase(config);
-      break;
-    default:
-      throw new Error(`Unsupported ORM in test helper: ${config.selectedOrm}`);
-  }
+  const ormFiles = serverByOrmSelector(config);
 
   let rawFiles: FileConstructor[];
   let shouldNormalizeBundler = false;
@@ -127,10 +122,7 @@ export function assertGeneratedProjectHealthy(
 
     // 3. TypeScript files: syntax, duplicate imports, relative import resolution
     if (filePath.endsWith(".ts")) {
-      expect(
-        () => stripTypeScriptTypes(f.file, { mode: "transform" }),
-        `TypeScript syntax error in ${filePath}`
-      ).not.toThrow();
+      assertValidTypeScriptSyntax(f.file, `TypeScript syntax error in ${filePath}`);
 
       // Detect exact duplicate top-level import statements
       const importLines = f.file

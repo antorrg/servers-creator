@@ -1,5 +1,5 @@
-import {type  FileConstructor, type ProjectConfig,  type CreatorOptions, type SuccessStep } from "../types.js";
-import { prepareProjectDirectory, logSuccessMessage, createProjectFile } from "./common.js";
+import { type ProjectConfig, type CreatorOptions, type SuccessStep } from "../types.js";
+import { prepareProjectDirectory, logSuccessMessage, createProjectFile, serverByOrmSelector } from "./common.js";
 import { normalizeNextFile } from "./normalizeBundlerImports.js";
 import { Colors, promptListObject } from "../cli/cliNative.js";
 import { optionNextServer, type Value } from "../options.js";
@@ -24,27 +24,7 @@ export async function createNextServer(options: CreatorOptions): Promise<void> {
  } satisfies ProjectConfig
   // Specific Next.js creator functions will be invoked here
   console.log(`[creator:nextServer] Running file creators for Next.js Server...`);
-  let serverFilesOrm: FileConstructor[]| []
-  switch (finalOptions.selectedOrm) {
-    case 'none':
-      serverFilesOrm = []
-      break
-  
-    case 'prisma':
-      serverFilesOrm = temp.prismaBase(finalOptions)
-      break
-  
-    case 'sequelize':
-      serverFilesOrm = temp.sequelizeBase(finalOptions)
-      break
-  
-    case 'drizzle':
-      serverFilesOrm = temp.drizzleBase(finalOptions)
-      break
-    
-    default:
-      throw new Error(`Not supportted ORM: ${finalOptions.selectedOrm}`)
-  }
+  const serverFilesOrm = serverByOrmSelector(finalOptions)
   
   const serverFilesServer = temp.nextBaseServer(finalOptions)
   const serverFilesLogger = temp.loggerTs(finalOptions)

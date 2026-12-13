@@ -1,9 +1,9 @@
 import path from "node:path";
-import { stripTypeScriptTypes } from "node:module";
 import { describe, it, expect } from "vitest";
 import * as temp from "../src/templates/index.templates.js";
 import { normalizeNextFile } from "../src/creators/normalizeBundlerImports.js";
 import { getSequelizeDialect } from "../src/templates/persistence/sequelize/dbSelector.js";
+import { assertValidTypeScriptSyntax } from "./helpers/projectAudit.help.js";
 import type { FileConstructor, ProjectConfig } from "../src/types.js";
 
 function assertGeneratedFilesHealthy(files: FileConstructor[], normalize = false) {
@@ -17,10 +17,7 @@ function assertGeneratedFilesHealthy(files: FileConstructor[], normalize = false
     }
 
     if (f.path.endsWith(".ts")) {
-      expect(
-        () => stripTypeScriptTypes(content, { mode: "transform" }),
-        `Syntax error in ${f.path}`
-      ).not.toThrow();
+      assertValidTypeScriptSyntax(content, `Syntax error in ${f.path}`);
 
       const importLines = content
         .split("\n")
@@ -140,10 +137,7 @@ describe("Sequelize Dialects (PostgreSQL vs SQLite)", () => {
     const sequelizeFiles = temp.sequelizeBase(baseExpressOptions);
     for (const f of sequelizeFiles) {
       if (f.path.endsWith(".ts")) {
-        expect(
-          () => stripTypeScriptTypes(f.file, { mode: "transform" }),
-          `Syntax error in ${f.path}`
-        ).not.toThrow();
+        assertValidTypeScriptSyntax(f.file, `Syntax error in ${f.path}`);
       }
     }
 
@@ -154,7 +148,7 @@ describe("Sequelize Dialects (PostgreSQL vs SQLite)", () => {
       .loggerTs(baseExpressOptions)
       .find((f) => f.path === "/src/configs/logger/LoggerServiceDb.ts")!.file;
     expect(loggerDb).toContain("Op.iLike");
-    expect(() => stripTypeScriptTypes(loggerDb, { mode: "transform" })).not.toThrow();
+    assertValidTypeScriptSyntax(loggerDb, "Syntax error in LoggerServiceDb.ts");
   });
 
   it("generates syntactically valid errorHandlers.test.ts for all 4 frameworks", () => {
@@ -168,10 +162,10 @@ describe("Sequelize Dialects (PostgreSQL vs SQLite)", () => {
     for (const cfg of configs) {
       const errFiles = temp.errorsTemplate(cfg);
       const testFile = errFiles.find((f) => f.path.endsWith("/errorHandlers.test.ts"))!;
-      expect(
-        () => stripTypeScriptTypes(testFile.file, { mode: "transform" }),
+      assertValidTypeScriptSyntax(
+        testFile.file,
         `Syntax error in errorHandlers.test.ts for ${cfg.selectedServer}`
-      ).not.toThrow();
+      );
     }
   });
 });

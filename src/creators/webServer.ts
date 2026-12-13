@@ -1,5 +1,5 @@
-import {type  FileConstructor, type ProjectConfig, type SelectedAuth, type CreatorOptions, type SuccessStep } from "../types.js";
-import { prepareProjectDirectory, logSuccessMessage, createProjectFile } from "./common.js";
+import { type ProjectConfig, type SelectedAuth, type CreatorOptions, type SuccessStep } from "../types.js";
+import { prepareProjectDirectory, logSuccessMessage, createProjectFile, serverByOrmSelector } from "./common.js";
 import { Colors, promptInput, promptList, promptListObject } from "../cli/cliNative.js";
 import { optionServer, optionAuth, type Value } from "../options.js";
 import * as temp from '../templates/index.templates.js'
@@ -33,27 +33,8 @@ export async function createWebServer(options: CreatorOptions): Promise<void> {
   } satisfies ProjectConfig
   // Specific Web Server creator functions will be invoked here
   console.log(`[creator:webServer] Running file creators for Web Server...`);
-let serverFilesOrm: FileConstructor[]| []
-switch (finalOptions.selectedOrm) {
-  case 'none':
-    serverFilesOrm = []
-    break
-
-  case 'prisma':
-    serverFilesOrm = temp.prismaBase(finalOptions)
-    break
-
-  case 'sequelize':
-    serverFilesOrm = temp.sequelizeBase(finalOptions)
-    break
-
-  case 'drizzle':
-    serverFilesOrm = temp.drizzleBase(finalOptions)
-    break
   
-  default:
-    throw new Error(`Not supportted ORM: ${finalOptions.selectedOrm}`)
-}
+const serverFilesOrm = serverByOrmSelector(finalOptions)
 
 const serverFilesServer = temp.baseServer(finalOptions)
 const serverFilesLogger = temp.loggerTs(finalOptions)

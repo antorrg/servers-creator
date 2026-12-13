@@ -1,7 +1,8 @@
 import fs from "fs/promises";
 import path from "path";
 import { Colors } from "../cli/cliNative.js";
-import type { CreatorOptions, SuccessStep, NameProject } from "../types.js";
+import type { CreatorOptions, SuccessStep, FileConstructor, ProjectConfig } from "../types.js";
+import * as temp from '../templates/index.templates.js'
 
 
 /**
@@ -40,4 +41,32 @@ export function logSuccessMessage(projectName: string, category: string, nextSte
 
   console.log();
 
+}
+/**
+ * Resolves the persistence/ORM template files for the selected `selectedOrm`.
+ *
+ * Centralized here so every project creator (`createWebServer`, `createNextServer`,
+ * `createElectronNode`) and test helper shares a single source of truth instead of
+ * duplicating the ORM switch. When adding a new persistence option to `AppOrm`:
+ * 1. Register its template generator in `src/templates/index.templates.ts`.
+ * 2. Add a matching `case` here (database dialect differences such as PostgreSQL vs.
+ *    SQLite are handled internally by each ORM's `dbSelector` / `dialects/`).
+ */
+export const serverByOrmSelector = (finalOptions: ProjectConfig): FileConstructor[] => {
+  switch (finalOptions.selectedOrm) {
+    case 'none':
+      return []
+
+    case 'prisma':
+      return temp.prismaBase(finalOptions)
+
+    case 'sequelize':
+      return temp.sequelizeBase(finalOptions)
+
+    case 'drizzle':
+      return temp.drizzleBase(finalOptions)
+
+    default:
+      throw new Error(`Unsupported ORM: ${finalOptions.selectedOrm}`)
+  }
 }
